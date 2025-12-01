@@ -9,11 +9,6 @@ Because I am building [my personal website](http://solarized-dark.net) using Mac
 To demonstrate the plugin, I've included a sample application. You can deploy it yourself with the following:
 
 ```
-rustup target add wasm32-unknown-unknown
-cargo build --target wasm32-unknown-unknown
-cp target/wasm32-unknown-unknown/debug/miniquad-js-interop-demo.wasm js/demo.wasm
-cd js
-cargo install basic-http-server # optional, any http server will works
-basic-http-server . # or any other http server to server static files with wasm MIME
+./build-and-deploy.sh
 ```
 
