@@ -42,7 +42,7 @@ pub unsafe extern "C" fn get_link() -> *mut c_char {
 
 // Gets the length of the string to determine read buffer size
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn get_link_len -> usize {
+pub unsafe extern "C" fn get_link_len() -> usize {
     ...
 }
 ```
