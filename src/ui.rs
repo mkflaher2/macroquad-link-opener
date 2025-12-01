@@ -8,9 +8,6 @@ struct GlobalLink {
 }
 
 static GLOBAL_LINK: Mutex<GlobalLink> = Mutex::new(GlobalLink{uri: ""});
-unsafe extern "C" {
-    fn open_link_js();
-}
 
 fn update_global_link(uri: &'static str) {
     if let Ok(mut link) = GLOBAL_LINK.lock() {
@@ -25,18 +22,25 @@ fn read_global_link() -> &'static str {
     }
     uri
 }
+// Makes an external reference to open_link_js() as defined in our plugin.js script.                               
+unsafe extern "C" {
+    fn open_link_js();
+}
 
+// Calls open_link_js() from within Rust
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn open_link() {
     open_link_js();
 }
 
+// This function gets called from plugin.js to get the link as a pointer
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn get_link() -> *mut c_char {
     let s = CString::new(read_global_link()).unwrap();
     s.into_raw()
 }
 
+ // Gets the length of the string to determine read buffer size
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn get_link_len() -> usize {
     read_global_link().len()

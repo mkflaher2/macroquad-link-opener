@@ -1,28 +1,3 @@
-/*
-links = [
-    "https://soundcloud.com/solarized-dark",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-]
-*/
-
 register_plugin = function (importObject) {
     importObject.env.open_link_js = open_link_js;
 }
